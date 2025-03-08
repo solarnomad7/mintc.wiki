@@ -1,8 +1,6 @@
-# The MPL Programming Language
-
 Welcome to this brief introduction to the MPL programming language! MPL is a language made for learning purposes, but can be used to write small and easily portable programs thanks to the Mint virtual machine. To get started, you'll need a copy of the virtual machine itself as well as the **mintc** compiler.
 
-## Getting started
+# Getting started
 
 Let's begin with a classic Hello World program which we'll subsequently dissect.
 
@@ -28,7 +26,7 @@ Words often manipulate multiple stack items. The snippet `2 2 +` pushes the numb
 
 Once the Hello World string is pushed to the stack, we can use `print` to display it. `print` is implemented in the standard library's `io` module which we import using the line `#import io.mo`. When a word is called, the machine executes it before jumping back to where it left off; in this case, all that's left is `end`. Since this is the main word, the program halts.
 
-## The preprocessor
+# The preprocessor
 
 MPL comes with a bare-bones preprocessor with two directives: `include` and `import`. Directives are called using the `#` symbol, as we saw in the Hello World example.
 
@@ -36,7 +34,7 @@ MPL comes with a bare-bones preprocessor with two directives: `include` and `imp
 
 Any other lines beginning with `#` are ignored by the compiler and can therefore be used as comments.
 
-## Managing the stack
+# Managing the stack
 
 Before we talk more about arrays, let's go over how exactly the stack works. The stack is a construct built into the Mint virtual machine that consists of 64 cells, each able to hold a signed 32-bit integer (ranging from -2,147,483,648 to 2,147,483,647). Integers are therefore the only available data type in MPL.
 
@@ -46,7 +44,7 @@ Values can be manually popped from the stack using `pop`.
 
 Managing the stack using exclusively push and pop commands sounds pretty tough, which is why MPL includes several words for manipulating and shifting around the topmost stack items. These are used extensively in MPL, especially in libraries, so it's worth familiarizing yourself with them. In the following examples, the stack item on the *right* is the topmost item.
 
-### Stack manipulation words
+## Stack manipulation words
 
 - `swap`: Swaps the two top stack items. `b a -> a b`
 - `dup`: Duplicates the top item. `a -> a a`
@@ -69,7 +67,7 @@ This greatly simplifies displaying and otherwise manipulating strings. The `prin
 
 The length of strings is obviously constrained by the stack size. It might seem that you can only display strings of 62 characters (2 less than 64 because we need room for the length as well as a pointer to the `print` word), but we'll soon see that arrays can be used to store longer sequences of data.
 
-## Arrays and words
+# Arrays and words
 
 An array in MPL is essentially a region of data in the virtual machine's heap memory. The size of the heap memory is implementation-specific. In the original reference implementation it is 1 megabyte in size.
 
@@ -108,7 +106,7 @@ By default, arrays contain only 8-bit values and their length is limited to the 
 
 Uninitialized cells are set to 0, so empty fixed-size arrays are useful for creating input buffers: `input: (1000);`. We'll talk more about input later.
 
-### Array types
+## Array types
 - `i8`: 8-bit integers (generally redundant, as arrays are 8-bit by default)
 - `i16`: 16-bit integers
 - `i32`: 32-bit integers
@@ -116,7 +114,7 @@ Uninitialized cells are set to 0, so empty fixed-size arrays are useful for crea
 
 Different sizes of integers can be mixed as long as the array type is large enough to hold the largest integer. For example, an array of type `i32` can contain both the integers `5` and `500000`. An exception is a pointer array. Although references are 16-bit integers behind the scenes, pointer arrays can *only* contain references. `my_arrays: (*) [@array1 @array2 @array3]` is an example of a valid pointer array.
 
-### Indexing
+## Indexing
 
 Array indexing is used to retrieve or store data in arrays programmatically. The syntax `@array[n]` pushes the *n*th array item to the stack. A value can be stored in the *n*th array location using `@array[n => val]`. Numbers can be used in place of `n` and `val`, but they can also be replaced with *any* combination of words as long as they each result in one single value.
 
@@ -124,7 +122,7 @@ As a side note, array indexing is in fact syntactic sugar for the `load` and `st
 
 Custom words are called by simply using their name, or providing a reference and then using the `call` word: `@word call`. As a rule of thumb, words should be short and provide one clearly-defined function.
 
-## Control flow
+# Control flow
 
 MPL comes with several words used for comparing the two topmost items on the stack. Each of them push 1 if the condition is true or 0 if the condition is false, and can be used in combination with the NOT operator, `~`, which inverts a value.
 
@@ -167,7 +165,7 @@ end
 
 `compstr` is a word in the `string` module that consumes two references and, like comparison operators, pushes a 1 or 0 depending on whether the strings contained in the given arrays are equal or not.
 
-## Loops
+# Loops
 
 MPL has two different kinds of loops. The first and simpler kind is `loop-repeat`, which simply repeats all code between the two words indefinitely until it reaches the `break` word. The second kind is `for-next`, which differs somewhat from for loops found in other languages.
 
@@ -207,7 +205,7 @@ main:
 end
 ```
 
-## Character counter program
+# Project: character counter program
 
 Let's write something that's actually useful: a program that counts the occurrences of alphabetic letters in some text, and displays a simple graph showing the results.
 
